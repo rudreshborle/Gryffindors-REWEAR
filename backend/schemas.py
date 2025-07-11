@@ -1,17 +1,39 @@
 from pydantic import BaseModel, EmailStr
+from typing import Optional
 
-# Request schema for user registration
+# 🔐 Auth-related schemas
 class UserCreate(BaseModel):
     email: EmailStr
     username: str
     password: str
 
-# Request schema for login
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
-# Response schema for token
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+# 📦 Item-related response
+class ItemResponse(BaseModel):
+    id: int
+    title: str
+    description: str
+    category: str
+    type: str
+    size: str
+    condition: str
+    tags: Optional[str]
+    image_url: str
+    available: bool
+    uploader_id: int
+
+    class Config:
+        orm_mode = True
+
+# 🔄 Swap request schema
+class SwapRequestSchema(BaseModel):
+    user_id: int
+    item_id: int
+    type: str  # 'swap' or 'redeem'
