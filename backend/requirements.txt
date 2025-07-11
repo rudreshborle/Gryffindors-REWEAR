@@ -1,0 +1,5 @@
+passlib[bcrypt]
+python-dotenv
+jwt
+pydantic[email]
+python-jose
