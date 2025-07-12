@@ -3,6 +3,9 @@ from sqlalchemy.orm import Session
 from database import get_db
 import models, schemas
 
+from auth.dependencies import get_current_user
+from models import User
+
 router = APIRouter()
 
 @router.get("/items/{item_id}")
@@ -11,7 +14,6 @@ def get_item(item_id: int, db: Session = Depends(get_db)):
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
-
 
 @router.put("/items/{item_id}/availability")
 def toggle_availability(item_id: int, db: Session = Depends(get_db)):
@@ -28,3 +30,26 @@ def create_swap_request(item_id: int, req: schemas.SwapRequestSchema, db: Sessio
     if not item or not item.available:
         raise HTTPException(status_code=400, detail="Item not available")
     return {"message": f"{req.type.capitalize()} request submitted"}
+
+@router.post("/items/", response_model=schemas.ItemResponse)
+def upload_item(
+    item: schemas.ItemCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    db_item = models.Item(
+        title=item.title,
+        description=item.description,
+        category=item.category,
+        type=item.type,
+        size=item.size,
+        condition=item.condition,
+        tags=item.tags,
+        image_url=item.image_url,
+        available=True,
+        uploader_id=current_user.id
+    )
+    db.add(db_item)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
