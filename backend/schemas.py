@@ -15,7 +15,18 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
-# 📦 Item-related response
+# 📥 Item creation (used when uploading a new item)
+class ItemCreate(BaseModel):
+    title: str
+    description: str
+    category: str
+    type: str
+    size: str
+    condition: str
+    tags: Optional[str] = None
+    image_url: str
+
+# 📤 Item response (sent to frontend)
 class ItemResponse(BaseModel):
     id: int
     title: str
@@ -30,9 +41,9 @@ class ItemResponse(BaseModel):
     uploader_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True  # ✅ Pydantic v2 ORM compatibility
 
-# 🔄 Swap request schema
+# 🔄 Swap request schema (used in swap API)
 class SwapRequestSchema(BaseModel):
     user_id: int
     item_id: int

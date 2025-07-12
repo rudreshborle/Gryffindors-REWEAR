@@ -5,25 +5,30 @@ from database import Base, engine
 from auth import routes as auth_routes
 from items import routes as item_routes
 
-# Create all tables
+# ✅ Create all tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI()
+# ✅ Initialize FastAPI with metadata
+app = FastAPI(
+    title="ReWear API",
+    description="Backend for Community Clothing Exchange Platform",
+    version="1.0.0"
+)
 
-# Allow CORS from any origin (for development)
+# ✅ Enable CORS (for development)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Change to frontend domain in production
+    allow_origins=["*"],  # ⚠️ In production, change this to your frontend's domain
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Include routers
-app.include_router(auth_routes.router, prefix="/auth")
-app.include_router(item_routes.router, tags=["Items"])
+# ✅ Register API routes
+app.include_router(auth_routes.router, prefix="/auth", tags=["Auth"])
+app.include_router(item_routes.router, prefix="/items", tags=["Items"])
 
-# Root route
-@app.get("/")
+# ✅ Root health check route
+@app.get("/", tags=["Health"])
 def root():
     return {"message": "ReWear API is running"}
