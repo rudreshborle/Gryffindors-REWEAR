@@ -13,3 +13,7 @@ app.add_middleware(
 )
 
 app.include_router(item_routes.router, tags=["Items"])
+
+@app.get("/")
+def read_root():
+    return {"message": "Backend is running"}

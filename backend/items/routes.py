@@ -5,12 +5,13 @@ import models, schemas
 
 router = APIRouter()
 
-@router.get("/items/{item_id}", response_model=schemas.ItemResponse)
+@router.get("/items/{item_id}")
 def get_item(item_id: int, db: Session = Depends(get_db)):
     item = db.query(models.Item).filter(models.Item.id == item_id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
+
 
 @router.put("/items/{item_id}/availability")
 def toggle_availability(item_id: int, db: Session = Depends(get_db)):
