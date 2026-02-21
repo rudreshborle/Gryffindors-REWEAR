@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from database import Base, engine
 from auth import routes as auth_routes
 from items import routes as item_routes
+from admin import routes as admin_routes
 
 # ✅ Create all tables
 Base.metadata.create_all(bind=engine)
@@ -27,6 +28,7 @@ app.add_middleware(
 # ✅ Register API routes
 app.include_router(auth_routes.router, prefix="/auth", tags=["Auth"])
 app.include_router(item_routes.router, prefix="/items", tags=["Items"])
+app.include_router(admin_routes.router, tags=["Admin"])
 
 # ✅ Root health check route
 @app.get("/", tags=["Health"])

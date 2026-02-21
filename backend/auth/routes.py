@@ -12,7 +12,6 @@ from models import User
 from fastapi import Depends
 
 router = APIRouter(
-    prefix="/auth",
     tags=["Authentication"]
 )
 
@@ -74,5 +73,6 @@ def read_logged_in_user(current_user: User = Depends(get_current_user)):
         "id": current_user.id,
         "username": current_user.username,
         "email": current_user.email,
-        "is_admin": current_user.is_admin
+        "is_admin": current_user.is_admin,
+        "points": current_user.points
     }

@@ -1,12 +1,82 @@
-# React + Vite
+# ReWear Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript frontend for the ReWear community clothing exchange platform.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- User authentication (login/register)
+- Browse and filter clothing items
+- Upload new items
+- Item detail pages with swap/redeem functionality
+- User dashboard and profile
+- Responsive design with Tailwind CSS
+- shadcn/ui components
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project and it the patentable idea for the future.
+### Prerequisites
+
+- Node.js 18+
+- npm or pnpm
+
+### Installation
+
+1. Navigate to the frontend directory:
+```bash
+cd frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+### Configuration
+
+The API base URL is configured in `src/app/api/axios.ts`:
+```typescript
+const API_BASE_URL = 'http://localhost:8000';
+```
+
+Update this if your backend runs on a different URL.
+
+### Running the Development Server
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+The built files will be in the `dist` directory.
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/          # API client configuration
+│   ├── components/   # Reusable components
+│   ├── context/      # React context (Auth)
+│   ├── pages/        # Page components
+│   └── App.tsx       # Main app component
+├── styles/           # Global styles
+└── main.tsx          # Entry point
+```
+
+## Key Technologies
+
+- React 18
+- TypeScript
+- React Router 7
+- Axios for API calls
+- Tailwind CSS
+- shadcn/ui components
+- Lucide icons
+- Sonner for toast notifications
