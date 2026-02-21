@@ -379,6 +379,40 @@ npm run build
 
 ---
 
+## 🚢 Deployment
+
+### Deploying Frontend to Netlify
+
+Netlify is the recommended way to deploy the frontend. We have included a `netlify.toml` file to make deployment seamless.
+
+1. Create an account on [Netlify](https://www.netlify.com/)
+2. Connect your GitHub repository
+3. The build settings will be automatically picked up from `netlify.toml`:
+   - Base directory: `frontend`
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+4. Deploy!
+
+### Deploying Backend to Cloud
+
+**Render (Recommended):**
+1. Push to GitHub
+2. Go to [Render](https://render.com)
+3. New → Blueprint
+4. Connect repository
+5. Auto-deploys from `render.yaml`
+
+**Railway:**
+```bash
+npm install -g @railway/cli
+railway login
+cd backend && railway up
+```
+
+**See [DEPLOYMENT.md](DEPLOYMENT.md) for complete guide**
+
+---
+
 ## 🐛 Troubleshooting
 
 ### Backend Issues

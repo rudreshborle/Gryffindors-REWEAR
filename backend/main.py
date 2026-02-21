@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 from database import Base, engine
 from auth import routes as auth_routes
@@ -16,10 +17,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# ✅ Enable CORS (for development)
+# ✅ CORS Configuration
+# Get allowed origins from environment or use defaults
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # ⚠️ In production, change this to your frontend's domain
+    allow_origins=ALLOWED_ORIGINS if os.getenv("PRODUCTION") else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -33,4 +37,4 @@ app.include_router(admin_routes.router, tags=["Admin"])
 # ✅ Root health check route
 @app.get("/", tags=["Health"])
 def root():
-    return {"message": "ReWear API is running"}
+    return {"message": "ReWear API is running", "status": "healthy"}
