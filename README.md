@@ -53,7 +53,35 @@ Build a web-based platform that allows users to exchange unused clothes via dire
 - Node.js 18+
 - npm or pnpm
 
-### Backend Setup
+### Unified Setup & Start (Recommended)
+
+The easiest way to run the whole project is using the unified start script. It will automatically set up virtual environments, install dependencies, and start both the FastAPI backend and React frontend.
+
+**Windows:**
+```cmd
+start-all.bat
+```
+
+**Mac/Linux:**
+```bash
+chmod +x start-all.sh
+./start-all.sh
+```
+
+**What it does:**
+1. Creates a Python virtual environment (`backend/venv`)
+2. Installs Python dependencies
+3. Starts FastAPI on `http://localhost:8000`
+4. Installs Node modules (`frontend/node_modules`)
+5. Starts React Frontend on `http://localhost:5173`
+
+---
+
+### Manual Setup (Alternative)
+
+If you prefer to start them separately:
+
+#### Backend Setup
 
 1. Navigate to backend directory:
 ```bash
@@ -81,9 +109,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Backend will run at `http://localhost:8000`
-
-### Frontend Setup
+#### Frontend Setup
 
 1. Navigate to frontend directory:
 ```bash
@@ -99,8 +125,6 @@ npm install
 ```bash
 npm run dev
 ```
-
-Frontend will run at `http://localhost:5173`
 
 ---
 

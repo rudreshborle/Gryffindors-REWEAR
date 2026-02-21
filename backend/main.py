@@ -34,22 +34,7 @@ app.include_router(auth_routes.router, prefix="/auth", tags=["Auth"])
 app.include_router(item_routes.router, prefix="/items", tags=["Items"])
 app.include_router(admin_routes.router, tags=["Admin"])
 
-# Root health check route (moved to /health)
-@app.get("/health", tags=["Health"])
-def health_check():
+# ✅ Root health check route
+@app.get("/", tags=["Health"])
+def root():
     return {"message": "ReWear API is running", "status": "healthy"}
-
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-
-# Path to React build
-frontend_path = os.path.join(os.path.dirname(__file__), "../frontend/dist")
-
-if os.path.exists(frontend_path):
-    app.mount("/assets", StaticFiles(directory=os.path.join(frontend_path, "assets")), name="assets")
-
-    @app.get("/{full_path:path}")
-    async def serve_react_app(full_path: str):
-        index_file = os.path.join(frontend_path, "index.html")
-        if os.path.exists(index_file):
-            return FileResponse(index_file)
