@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database import get_db
 import models, schemas
+import os
 
 from auth.dependencies import get_current_user
 from models import User
@@ -49,7 +50,7 @@ def create_swap_request(
     
     # Handle redeem with points
     if req.type == "redeem":
-        REDEEM_COST = 50  # Cost to redeem an item
+        REDEEM_COST = int(os.getenv("REDEEM_COST", 50))  # Cost to redeem an item
         if current_user.points < REDEEM_COST:
             raise HTTPException(
                 status_code=400, 
@@ -105,7 +106,7 @@ def upload_item(
     db.add(db_item)
     
     # Award points for uploading
-    UPLOAD_REWARD = 50  # Points earned for uploading an item
+    UPLOAD_REWARD = int(os.getenv("UPLOAD_REWARD", 50))  # Points earned for uploading an item
     current_user.points += UPLOAD_REWARD
     
     db.commit()
